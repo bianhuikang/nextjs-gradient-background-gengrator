@@ -5,6 +5,16 @@ A powerful Next.js application for creating stunning SVG gradient backgrounds wi
 ## Features
 
 - **Real-time Preview**: See your gradient backgrounds update instantly as you modify colors
+- **Color Wheel Selection**: Intuitive color wheel interface for easy color selection
+- **Two Color Modes**:
+  - **Free Mode**: Independently select two colors for your gradient
+  - **Recommended Mode**: Choose a color and let the AI recommend complementary colors using professional color harmony algorithms
+- **Color Harmony Algorithms**:
+  - **Complementary**: Colors opposite each other on the color wheel
+  - **Analogous**: Colors adjacent to each other on the color wheel
+  - **Triadic**: Three colors evenly spaced on the color wheel
+  - **Tetradic**: Four colors evenly spaced on the color wheel
+  - **Monochromatic**: Variations of a single hue
 - **Custom Color Palettes**: Add up to 8 colors to create unique gradients
 - **Preset Templates**: Choose from professionally designed color combinations
 - **API Integration**: Generate gradients programmatically via REST API
@@ -66,6 +76,34 @@ GET https://gbg.nuclearrockstone.xyz/api?colors=hex_FF0000&colors=hex_00FF00&wid
 - `colors`: Hex colors with `hex_` prefix (e.g., `hex_FF0000` for red)
 - `width`: Image width in pixels (100-2000)
 - `height`: Image height in pixels (100-2000)
+
+## Testing
+
+To test the color harmony algorithms and color utilities:
+
+```bash
+npx tsx test-color-utils.ts
+```
+
+This will run comprehensive tests for all color conversion functions and color harmony algorithms.
+
+## Using the Color Selector
+
+### Free Mode
+1. Select "Free Mode"
+2. Drag the two color indicators on the color wheel to select your desired colors
+3. Alternatively, use the color pickers or enter hex codes directly
+
+### Recommended Mode
+1. Select "Recommended Mode"
+2. Choose a color harmony algorithm from the options:
+   - **Complementary**: High contrast colors
+   - **Analogous**: Harmonious adjacent colors
+   - **Triadic**: Vibrant three-color combinations
+   - **Tetradic**: Rich four-color palettes
+   - **Monochromatic**: Subtle single-hue variations
+3. Select your primary color - the second color will be automatically recommended
+4. Fine-tune the primary color to see different recommendations
 
 ## Learn More
 

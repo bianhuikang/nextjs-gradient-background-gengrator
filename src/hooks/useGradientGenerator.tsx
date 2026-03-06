@@ -1,4 +1,4 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef, useEffect } from 'react';
 import { generateRandomSVG } from '@/lib/services/gradientGenerator';
 import { colorToParam } from '@/lib/utils';
 
@@ -8,6 +8,10 @@ export function useGradientGenerator() {
   const [height, setHeight] = useState(400);
   const [svgContent, setSvgContent] = useState<string>('');
   const [isGenerating, setIsGenerating] = useState(false);
+  const debounceTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const lastColorsRef = useRef<string[]>(colors);
+  const lastWidthRef = useRef<number>(width);
+  const lastHeightRef = useRef<number>(height);
 
   const generateGradient = useCallback(async () => {
     setIsGenerating(true);
@@ -19,12 +23,42 @@ export function useGradientGenerator() {
       const response = await fetch(`/api?${params.toString()}`);
       const svg = await response.text();
       setSvgContent(svg);
+      lastColorsRef.current = colors;
+      lastWidthRef.current = width;
+      lastHeightRef.current = height;
     } catch (error) {
       console.error('Error generating gradient:', error);
     } finally {
       setIsGenerating(false);
     }
   }, [colors, width, height]);
+
+  const debouncedGenerateGradient = useCallback(() => {
+    if (debounceTimerRef.current) {
+      clearTimeout(debounceTimerRef.current);
+    }
+    
+    const hasChanged = 
+      JSON.stringify(colors) !== JSON.stringify(lastColorsRef.current) ||
+      width !== lastWidthRef.current ||
+      height !== lastHeightRef.current;
+    
+    if (hasChanged) {
+      debounceTimerRef.current = setTimeout(() => {
+        generateGradient();
+      }, 150);
+    }
+  }, [colors, width, height, generateGradient]);
+
+  useEffect(() => {
+    debouncedGenerateGradient();
+    
+    return () => {
+      if (debounceTimerRef.current) {
+        clearTimeout(debounceTimerRef.current);
+      }
+    };
+  }, [debouncedGenerateGradient]);
 
   const downloadGradient = useCallback(() => {
     if (!svgContent) return;
